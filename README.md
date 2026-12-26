@@ -10,15 +10,19 @@ file operation written as Python writes an `OSError`.
 With [Bend](https://github.com/bendlang/bend) alone there is nothing to
 install: import ezsys by its hub name and version, and `bend` fetches it
 from [the hub](https://hub.bend-lang.com) into `~/.bend/lib` on the first
-run; no install step. ezsys is built and checked on Bend 2.0.38.
+run; no install step. ezsys is built and checked on
+the Bend [flake.nix](flake.nix) pins.
 
+<!-- x-release-please-start-version -->
 ```
-import ezsys@0.1.0.0/main.bend as Sys
+import ezsys@0.2.0.0/main.bend as Sys
 ```
+<!-- x-release-please-end -->
 
-`ezsys@0.1.0.0` is ezsys v0.1.0 and resolves to
-`0x8abe7473e8854cc69c687ee77b7d72e3`; to pin by content, import
-`0x8abe7473e8854cc69c687ee77b7d72e3/main.bend` instead.
+<!-- x-release-please-start-version -->
+To pin it by content instead, import `0x<hash>/main.bend`, with the hash
+<https://hub.bend-lang.com/name/ezsys@0.2.0.0> answers with.
+<!-- x-release-please-end -->
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
 package in `ez.toml` (`ez init` makes one):
@@ -60,9 +64,10 @@ for a file another process reads: a reader sees the old text or the new,
 never part of either, as long as `path` and `path.tmp` are on one
 filesystem. `time.now()` holds every second up to 2106-02-07T06:28:15Z.
 
+<!-- x-release-please-start-version -->
 ```
 import Base
-import ezsys@0.1.0.0/main.bend as Sys
+import ezsys@0.2.0.0/main.bend as Sys
 
 def shown(res: Result<&1, &1, U32 & String, String>) -> String:
   match res:
@@ -80,6 +85,7 @@ def main() -> IO(Unit):
     back : Result<&1, &1, U32 & String, String> <- Sys.file.read(path)
     IO.print(shown(back))
 ```
+<!-- x-release-please-end -->
 
 A template marker is an open delimiter, a key and a close delimiter. A key
 runs to the first close delimiter, so it matches exactly, spaces included,
