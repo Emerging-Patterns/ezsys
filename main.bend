@@ -16,6 +16,13 @@ import ./src/str.bend as Str
 def file.read(path: String) -> IO(Result<&1, &1, U32 & String, String>):
   Sys.sys.read(path)
 
+# a whole file's text, or none when there is no file; any other failure to
+# read it is a Fail, so a file that is there is never taken for a missing one
+def file.load(
+  path: String
+) -> IO(Result<&1, &1, U32 & String, Maybe<&2, String>>):
+  Sys.sys.load(path)
+
 # replace a file's whole text, creating it when it is missing
 def file.write(
   path: String,
@@ -76,7 +83,6 @@ def text.fill_with(
   pairs: List<(String & String)>
 ) -> String:
   Text.text.fill_with(open, close, template, Text.text.own(pairs))
-
 
 # the text with Python's whitespace removed from both ends (str.strip())
 def text.strip(txt: String) -> String:

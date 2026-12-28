@@ -28,6 +28,7 @@ import ./proofs/IsoWeekYearBoundaries.bend as PIsoWeekYearBoundaries
 import ./proofs/IsoWeekYearLengths.bend as PIsoWeekYearLengths
 import ./proofs/IsoWritesDayAndClock.bend as PIsoWritesDayAndClock
 import ./proofs/LeapAndCenturyRulesHold.bend as PLeapAndCenturyRulesHold
+import ./proofs/LoadTellsMissingFromFailed.bend as PLoadTellsMissingFromFailed
 import ./proofs/LstripDropsLeadingSpace.bend as PLstripDropsLeadingSpace
 import ./proofs/PadRightFillsSpaces.bend as PPadRightFillsSpaces
 import ./proofs/ReadStepAccumulates.bend as PReadStepAccumulates

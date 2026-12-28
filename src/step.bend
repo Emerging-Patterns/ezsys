@@ -59,3 +59,25 @@ def env.pick(
       fallback
     case Done{value}:
       value
+
+# a failed read: no file when nothing is there, any other failure as it is
+def load.fail(
+  absent: Bool,
+  error: U32 & String
+) -> Result<&1, &1, U32 & String, Maybe<&2, String>>:
+  match absent:
+    case True{}:
+      Done{None{}}
+    case False{}:
+      Fail{error}
+
+# what a read's answer means for a file that may not be there yet; errno 2
+# is `ENOENT` on Linux and macOS
+def load.step(
+  res: Result<&1, &1, U32 & String, String>
+) -> Result<&1, &1, U32 & String, Maybe<&2, String>>:
+  match res:
+    case Fail{(+code, why)}:
+      load.fail(U32.is_eq(code, 2), (code, why))
+    case Done{text}:
+      Done{Some{text}}

@@ -52,6 +52,7 @@ import ./laws/IsoWeekYearBoundaries.bend as IsoWeekYearBoundaries
 import ./laws/IsoWeekYearLengths.bend as IsoWeekYearLengths
 import ./laws/IsoWritesDayAndClock.bend as IsoWritesDayAndClock
 import ./laws/LeapAndCenturyRulesHold.bend as LeapAndCenturyRulesHold
+import ./laws/LoadTellsMissingFromFailed.bend as LoadTellsMissingFromFailed
 import ./laws/LstripDropsLeadingSpace.bend as LstripDropsLeadingSpace
 import ./laws/PadRightFillsSpaces.bend as PadRightFillsSpaces
 import ./laws/ReadStepAccumulates.bend as ReadStepAccumulates
