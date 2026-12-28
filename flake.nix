@@ -36,6 +36,36 @@
           };
 
           checks = {
+            # A program may hold two versions of this package, when one of its
+            # dependencies imports another version than it does. Both copies
+            # of the foreign C are then in one file, and have to compile there.
+            two-copies = pkgs.runCommand "ezsys-two-copies" {
+              nativeBuildInputs = [ bend pkgs.llvmPackages_19.clang ];
+              BEND_LIB = ez.bendLib ./ez.lock.toml;
+              BEND_NO_TELEMETRY = "1";
+            } ''
+              export HOME=$TMPDIR
+              for copy in one two; do mkdir $copy; cp -r ${self}/src $copy/src; done
+              cat > main.bend <<'EOF'
+              import Base
+              import ./one/src/sys.bend as One
+              import ./two/src/sys.bend as Two
+
+              def main() -> IO(Unit):
+                do IO<Unit>:
+                  a : Result<&1, &1, U32 & String, Unit> <- One.ezsys.rename("a", "b")
+                  b : U32 & U32 <- One.ezsys.clock()
+                  c : Result<&1, &1, U32 & String, List<&2, String>> <- One.ezsys.list(".")
+                  d : Result<&1, &1, U32 & String, Unit> <- Two.ezsys.rename("a", "b")
+                  e : U32 & U32 <- Two.ezsys.clock()
+                  f : Result<&1, &1, U32 & String, List<&2, String>> <- Two.ezsys.list(".")
+                  IO.print("both")
+              EOF
+              bend main.bend -o main.c
+              test "$(grep -c '^  io_eff(CID_\(one\|two\)_' main.c)" = 6
+              clang -std=c11 -fsyntax-only -Wno-unused-command-line-argument main.c
+              touch $out
+            '';
             proofs = ez.mkProofs { ez = ezBin; src = self; };
             # examples/smoke on the C lane: build it, save a file atomically, read
             # it back, read a missing file, load a file, a missing one and a

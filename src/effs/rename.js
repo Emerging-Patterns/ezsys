@@ -1,7 +1,9 @@
 // ezsys.rename: the JS lane's twin of rename.c, and the same answer. The file
 // at `from` is opened, fsync'd and closed, then renamed over `to`; on a
 // failure nothing more is done and the answer is the errno.
-
+// The braces keep the function names to this file, so in a program that holds
+// two versions of this package neither copy's takes the place of the other's.
+{
 function ezsys_rename_errno(e) {
   if (typeof e.errno === "number" && e.errno !== 0) {
     return Math.abs(e.errno);
@@ -34,3 +36,4 @@ function ezsys_rename(from, to) {
 }
 
 io_eff(CID(ezsys.rename), ezsys_rename);
+}

@@ -11,6 +11,15 @@
 // UTF-8 by io_str, which writes U+FFFD for an invalid sequence.
 #include <dirent.h>
 
+// A program that holds two versions of this package has both copies of this
+// file in its one C file. The effect's name holds the package's hash, so
+// names made from it are this copy's own.
+#define EZSYS_LIST_OWN(eff, part) eff##_##part
+#define ezsys_list_call EZSYS_LIST_OWN(CID(ezsys.list), call)
+#define ezsys_list_pack EZSYS_LIST_OWN(CID(ezsys.list), pack)
+#define ezsys_list_run EZSYS_LIST_OWN(CID(ezsys.list), run)
+#define ezsys_list_use EZSYS_LIST_OWN(CID(ezsys.list), use)
+
 static void ezsys_list_call(IoWork* w) {
   char* path = w->data;
   w->data = NULL;
@@ -101,3 +110,9 @@ Term ezsys_list_run(Env e, Term* f, IoWork* w) {
 static void __attribute__((constructor)) ezsys_list_use(void) {
   io_eff(CID(ezsys.list), ezsys_list_run);
 }
+
+#undef ezsys_list_use
+#undef ezsys_list_run
+#undef ezsys_list_pack
+#undef ezsys_list_call
+#undef EZSYS_LIST_OWN

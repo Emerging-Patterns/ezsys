@@ -2,7 +2,9 @@
 // a directory as the host lists them (fs.readdirSync, which leaves out "."
 // and ".."), each decoded as UTF-8 with U+FFFD for an invalid sequence, or
 // the errno when the directory cannot be read. No entry is followed.
-
+// The braces keep the function names to this file, so in a program that holds
+// two versions of this package neither copy's takes the place of the other's.
+{
 function ezsys_list_errno(e) {
   if (typeof e.errno === "number" && e.errno !== 0) {
     return Math.abs(e.errno);
@@ -32,3 +34,4 @@ function ezsys_list(path) {
 }
 
 io_eff(CID(ezsys.list), ezsys_list);
+}
