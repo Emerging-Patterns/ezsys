@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.2.0...v0.3.0) (2026-12-28)
+
+
+### Features
+
+* **file:** file.load tells a missing file from one it could not read ([#29](https://github.com/Emerging-Patterns/ezsys/issues/29)) ([88cab64](https://github.com/Emerging-Patterns/ezsys/commit/88cab643b157f7a4eadca76e4296ef389be07e8a))
+
+
+### Bug Fixes
+
+* a program can hold two versions of ezsys ([#31](https://github.com/Emerging-Patterns/ezsys/issues/31)) ([971189f](https://github.com/Emerging-Patterns/ezsys/commit/971189f1b54bd67572cb20d7b02462c5727e160b))
+
 ## [0.2.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.1.0...v0.2.0) (2026-11-16)
 
 
