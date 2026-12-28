@@ -11,6 +11,18 @@ def shown(res: Result<&1, &1, U32 & String, String>) -> String:
     case Done{text}:
       "read back: " ++ text
 
+# a load's answer, as a line
+def loaded(
+  res: Result<&1, &1, U32 & String, Maybe<&2, String>>
+) -> String:
+  match res:
+    case Fail{(code, _why)}:
+      "load FAIL " ++ U32.show(code)
+    case Done{None{}}:
+      "no file yet"
+    case Done{Some{text}}:
+      "loaded: " ++ text
+
 # a save's answer, as a line
 def saved(res: Result<&1, &1, U32 & String, Unit>) -> String:
   match res:
@@ -35,7 +47,7 @@ def weekly(now: U32 & U32) -> String:
   (secs, _ms) = now
   Sys.time.iso_week_text(secs)
 
-# save, read back, read a missing file, then the clock, env and templates
+# save, read back, read a missing file, load all three, then the clock, env and templates
 def main() -> IO(Unit):
   do IO<Unit>:
     +dir : String <- Sys.env.or("SMOKE_DIR", "/tmp")
@@ -46,6 +58,12 @@ def main() -> IO(Unit):
     IO.print(shown(r))
     m : Result<&1, &1, U32 & String, String> <- Sys.file.read(dir ++ "/no-such-file")
     IO.print(shown(m))
+    a : Result<&1, &1, U32 & String, Maybe<&2, String>> <- Sys.file.load(path)
+    IO.print(loaded(a))
+    b : Result<&1, &1, U32 & String, Maybe<&2, String>> <- Sys.file.load(dir ++ "/no-such-file")
+    IO.print(loaded(b))
+    c : Result<&1, &1, U32 & String, Maybe<&2, String>> <- Sys.file.load(dir)
+    IO.print(loaded(c))
     +now : String <- Sys.time.now_iso()
     IO.print("now: " ++ now)
     clock : U32 & U32 <- Sys.time.now()

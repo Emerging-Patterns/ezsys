@@ -7,12 +7,13 @@
 # Trusted, not proved (IO sequencing: effects are foreign, so the checker
 # cannot run an IO program and no law can state what happens after an
 # effect; every decision acted on is laws/ReadStepAccumulates.bend,
-# laws/SaveWritesTmpThenRenames.bend, laws/EnvOrFallsBack.bend, the
+# laws/LoadTellsMissingFromFailed.bend, laws/SaveWritesTmpThenRenames.bend, laws/EnvOrFallsBack.bend, the
 # laws/Iso*.bend and laws/DirList*.bend guarantees):
 # - this module acts on src/step.bend's, src/clock.bend's and src/dir.bend's
 #   answers in order: `file.read` answers a failed open or size unchanged,
 #   reads until the step stops, gives up with `EFBIG` after 65536 reads, and
-#   closes every file it opened; `file.write` answers a failed open
+#   closes every file it opened; `file.load` answers the step of one
+#   `file.read`; `file.write` answers a failed open
 #   unchanged, writes, closes, and answers the write's result; `file.save`
 #   writes the temporary file with `file.write` and renames only on the
 #   step's word; `env.or` picks from `IO.get_env`'s answer; `time.now_iso`
@@ -164,6 +165,15 @@ def sys.read(path: String) -> IO(Result<&1, &1, U32 & String, String>):
   IO.bind(Result<&1, &1, U32 & String, File>,
     Result<&1, &1, U32 & String, String>, File.open(path, "r"),
     sys.read.opened)
+
+# a whole file's text, or none when there is no file
+def sys.load(
+  path: String
+) -> IO(Result<&1, &1, U32 & String, Maybe<&2, String>>):
+  IO.bind(Result<&1, &1, U32 & String, String>,
+    Result<&1, &1, U32 & String, Maybe<&2, String>>, sys.read(path),
+    res => IO.pure(Result<&1, &1, U32 & String, Maybe<&2, String>>,
+      Step.load.step(res)))
 
 # close the file, then answer the write's result
 def sys.write.done(

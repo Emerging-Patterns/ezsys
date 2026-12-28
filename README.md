@@ -36,6 +36,7 @@ ez add Emerging-Patterns/ezsys
 | Name | Type | What it does |
 | :---- | :---- | :---- |
 | `file.read(path)` | `IO(Result<&1, &1, U32 & String, String>)` | the whole file's text |
+| `file.load(path)` | `IO(Result<&1, &1, U32 & String, Maybe<&2, String>>)` | the whole file's text, or `None` when there is no file |
 | `file.write(path, text)` | `IO(Result<&1, &1, U32 & String, Unit>)` | replaces the file's text, creating it when missing |
 | `file.save(path, text)` | `IO(Result<&1, &1, U32 & String, Unit>)` | writes `path.tmp`, flushes it, renames it over `path` |
 | `env.or(name, fallback)` | `IO(String)` | the variable's value, or `fallback` when it is unset |
@@ -62,7 +63,10 @@ A failure is a value, Base's `Fail{(errno, message)}`, never an exit: match
 on it, or hand it to `IO.try` to exit with it. `file.save` is the one to use
 for a file another process reads: a reader sees the old text or the new,
 never part of either, as long as `path` and `path.tmp` are on one
-filesystem. `time.now()` holds every second up to 2106-02-07T06:28:15Z.
+filesystem. `file.load` is the one to read it back with: a program that
+starts from defaults when there is no file yet must not do so when the file
+is there and could not be read, or its next save writes the defaults over
+it. `time.now()` holds every second up to 2106-02-07T06:28:15Z.
 
 <!-- x-release-please-start-version -->
 ```
@@ -136,7 +140,7 @@ What is proved: the shape of every `time.iso` (24 characters, digits where
 digits belong) and how it splits into the day's date and the time of day;
 the leap and century rules at 2000, 2023, 2024 and 2100 and the boundaries
 at 1970, 2000 and 2106; how a template's markers are replaced, kept or left
-alone; every decision `file.read`, `file.save`, `env.or` and `dir.list`
+alone; every decision `file.read`, `file.load`, `file.save`, `env.or` and `dir.list`
 make (which names `dir.list` answers, how many times, and in what order);
 and how `err.os` writes a code and a path. What is trusted: the three
 effects ezsys adds (a flush-and-rename, the wall clock and a directory's

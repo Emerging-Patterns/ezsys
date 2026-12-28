@@ -38,10 +38,10 @@
           checks = {
             proofs = ez.mkProofs { ez = ezBin; src = self; };
             # examples/smoke on the C lane: build it, save a file atomically, read
-            # it back, read a missing file, print the wall clock, which must
-            # be within a few seconds of `date -u`, list the directory and a
-            # missing one. A smoke run, not evidence for
-            # any guarantee.
+            # it back, read a missing file, load a file, a missing one and a
+            # directory, print the wall clock, which must be within a few
+            # seconds of `date -u`, list the directory and a missing one. A
+            # smoke run, not evidence for any guarantee.
             smoke = pkgs.runCommand "ezsys-smoke" {
               nativeBuildInputs = [ bend llvm.clang ];
               BEND_LIB = ez.bendLib ./ez.lock.toml;
@@ -59,6 +59,11 @@
               echo "$got" | grep -qx 'saved' || exit 1
               echo "$got" | grep -qx 'read back: héllo, ezsys' || exit 1
               echo "$got" | grep -qx 'FAIL 2 No such file or directory' || exit 1
+              # file.load: a file, a missing one, and a directory, which is there
+              # and cannot be read as a file
+              echo "$got" | grep -qx 'loaded: héllo, ezsys' || exit 1
+              echo "$got" | grep -qx 'no file yet' || exit 1
+              echo "$got" | grep -qx 'load FAIL 21' || exit 1
               [ ! -e $TMPDIR/smoke/ezsys-smoke.txt.tmp ] || exit 1
               echo "$got" | grep -qx 'env: fallback' || exit 1
               now=$(echo "$got" | sed -n 's/^now: //p')
