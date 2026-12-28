@@ -11,6 +11,15 @@
 #include <fcntl.h>
 #include <stdio.h>
 
+// A program that holds two versions of this package has both copies of this
+// file in its one C file. The effect's name holds the package's hash, so
+// names made from it are this copy's own.
+#define EZSYS_RENAME_OWN(eff, part) eff##_##part
+#define ezsys_rename_call EZSYS_RENAME_OWN(CID(ezsys.rename), call)
+#define ezsys_rename_pack EZSYS_RENAME_OWN(CID(ezsys.rename), pack)
+#define ezsys_rename_run EZSYS_RENAME_OWN(CID(ezsys.rename), run)
+#define ezsys_rename_use EZSYS_RENAME_OWN(CID(ezsys.rename), use)
+
 static void ezsys_rename_call(IoWork* w) {
   const char* from = w->data;
   const char* to = w->data + w->word;
@@ -61,3 +70,9 @@ Term ezsys_rename_run(Env e, Term* f, IoWork* w) {
 static void __attribute__((constructor)) ezsys_rename_use(void) {
   io_eff(CID(ezsys.rename), ezsys_rename_run);
 }
+
+#undef ezsys_rename_use
+#undef ezsys_rename_run
+#undef ezsys_rename_pack
+#undef ezsys_rename_call
+#undef EZSYS_RENAME_OWN
