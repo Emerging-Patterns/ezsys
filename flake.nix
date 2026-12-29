@@ -77,6 +77,14 @@
               BEND_LIB = ez.bendLib ./ez.lock.toml;
               BEND_NO_TELEMETRY = "1";
             } ''
+              # whether what is piped in has a line that grep finds. All of it is
+              # read first: `grep -q` stops at its find, and with pipefail a
+              # writer that has more to say then fails a check that is right
+              has() {
+                local all
+                all=$(cat)
+                grep -q "$@" <<< "$all" || { echo "not found: $*" >&2; return 1; }
+              }
               export HOME=$TMPDIR CC=${llvm.clang}/bin/clang
               cp -r ${self} src && chmod -R u+w src && cd src/examples/smoke
               bend main.bend -o smoke
@@ -86,31 +94,31 @@
               got=$(SMOKE_DIR=$TMPDIR/smoke SMOKE_PORT=80a ./smoke)
               after=$(date -u +%s)
               echo "$got"
-              echo "$got" | grep -qx 'saved' || exit 1
-              echo "$got" | grep -qx 'read back: héllo, ezsys' || exit 1
-              echo "$got" | grep -qx 'FAIL 2 No such file or directory' || exit 1
+              echo "$got" | has -x 'saved' || exit 1
+              echo "$got" | has -x 'read back: héllo, ezsys' || exit 1
+              echo "$got" | has -x 'FAIL 2 No such file or directory' || exit 1
               # file.load: a file, a missing one, and a directory, which is there
               # and cannot be read as a file
-              echo "$got" | grep -qx 'loaded: héllo, ezsys' || exit 1
-              echo "$got" | grep -qx 'no file yet' || exit 1
-              echo "$got" | grep -qx 'load FAIL 21' || exit 1
+              echo "$got" | has -x 'loaded: héllo, ezsys' || exit 1
+              echo "$got" | has -x 'no file yet' || exit 1
+              echo "$got" | has -x 'load FAIL 21' || exit 1
               [ ! -e $TMPDIR/smoke/ezsys-smoke.txt.tmp ] || exit 1
-              echo "$got" | grep -qx 'env: fallback' || exit 1
-              echo "$got" | grep -qx 'number: 8080' || exit 1
-              echo "$got" | grep -qxF "number: SMOKE_PORT is '80a', not a whole number from 1 to 65535" || exit 1
+              echo "$got" | has -x 'env: fallback' || exit 1
+              echo "$got" | has -x 'number: 8080' || exit 1
+              echo "$got" | has -xF "number: SMOKE_PORT is '80a', not a whole number from 1 to 65535" || exit 1
               now=$(echo "$got" | sed -n 's/^now: //p')
               echo "$now" | grep -Eqx '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z' || exit 1
               at=$(date -u -d "$(echo "$now" | sed 's/T/ /; s/Z$//')" +%s)
               [ "$at" -ge "$((before - 2))" ] && [ "$at" -le "$((after + 2))" ] || exit 1
               [ "$(echo "$got" | sed -n 's/^week: //p')" = "$(date -u +%G-W%V)" ] || exit 1
-              echo "$got" | grep -qF "Hello Ada, it is $now {{unknown}}" || exit 1
-              echo "$got" | grep -qx '  <li>alpha</li>' || exit 1
-              echo "$got" | grep -qx 'text: STRASSE|a,b,c|ΑΒ  |' || exit 1
+              echo "$got" | has -F "Hello Ada, it is $now {{unknown}}" || exit 1
+              echo "$got" | has -x '  <li>alpha</li>' || exit 1
+              echo "$got" | has -x 'text: STRASSE|a,b,c|ΑΒ  |' || exit 1
               # dir.list: names sorted by code point, no . or .., then a missing
               # directory written as Python's OSError
               echo "$got" | sed -n '/^list:$/,$p' | sed -n '2,5p' > listed
               printf '%s\n' .hidden 'b b' ezsys-smoke.txt 'héllo' | diff - listed || exit 1
-              echo "$got" | grep -qxF "[Errno 2] No such file or directory: '$TMPDIR/smoke/no-such-dir'" || exit 1
+              echo "$got" | has -xF "[Errno 2] No such file or directory: '$TMPDIR/smoke/no-such-dir'" || exit 1
               touch $out
             '';
             lint = ez.mkLint { src = self; };
