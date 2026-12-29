@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.3.0...v0.4.0) (2026-12-29)
+
+
+### Performance Improvements
+
+* list a large directory in n log n ([#33](https://github.com/Emerging-Patterns/ezsys/issues/33)) ([954999a](https://github.com/Emerging-Patterns/ezsys/commit/954999abed673fb0d04cf37b93ff40f6bc87e778))
+
 ## [0.3.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.2.0...v0.3.0) (2026-12-28)
 
 
