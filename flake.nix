@@ -101,8 +101,8 @@
               at=$(date -u -d "$(echo "$now" | sed 's/T/ /; s/Z$//')" +%s)
               [ "$at" -ge "$((before - 2))" ] && [ "$at" -le "$((after + 2))" ] || exit 1
               [ "$(echo "$got" | sed -n 's/^week: //p')" = "$(date -u +%G-W%V)" ] || exit 1
-              echo "$got" | grep -qF "Hello Noah, it is $now {{unknown}}" || exit 1
-              echo "$got" | grep -qx '  <li>pylon</li>' || exit 1
+              echo "$got" | grep -qF "Hello Ada, it is $now {{unknown}}" || exit 1
+              echo "$got" | grep -qx '  <li>alpha</li>' || exit 1
               echo "$got" | grep -qx 'text: STRASSE|a,b,c|ΑΒ  |' || exit 1
               # dir.list: names sorted by code point, no . or .., then a missing
               # directory written as Python's OSError
