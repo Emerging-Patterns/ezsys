@@ -7,7 +7,8 @@
 # Trusted, not proved (IO sequencing: effects are foreign, so the checker
 # cannot run an IO program and no law can state what happens after an
 # effect; every decision acted on is laws/ReadStepAccumulates.bend,
-# laws/LoadTellsMissingFromFailed.bend, laws/SaveWritesTmpThenRenames.bend, laws/EnvOrFallsBack.bend, the
+# laws/LoadTellsMissingFromFailed.bend, laws/SaveWritesTmpThenRenames.bend, laws/EnvOrFallsBack.bend,
+# laws/EnvU32ReadsInRange.bend, laws/EnvU32NamesBadValue.bend, the
 # laws/Iso*.bend and laws/DirList*.bend guarantees):
 # - this module acts on src/step.bend's, src/clock.bend's and src/dir.bend's
 #   answers in order: `file.read` answers a failed open or size unchanged,
@@ -16,7 +17,8 @@
 #   `file.read`; `file.write` answers a failed open
 #   unchanged, writes, closes, and answers the write's result; `file.save`
 #   writes the temporary file with `file.write` and renames only on the
-#   step's word; `env.or` picks from `IO.get_env`'s answer; `time.now_iso`
+#   step's word; `env.or` picks from `IO.get_env`'s answer and `env.u32`
+#   answers the step of one for the same name; `time.now_iso`
 #   formats one reading of `time.now`; `dir.list` answers src/dir.bend's step
 #   of one `ezsys.list` answer; main.bend's names call these and nothing else.
 # - Base's effects `File.open`, `File.size`, `File.read`, `File.write`,
@@ -229,6 +231,19 @@ def sys.save(
 def sys.env(name: String, fallback: String) -> IO(String):
   IO.bind(Result<&1, &1, U32 & String, String>, String, IO.get_env(name),
     res => IO.pure(String, Step.env.pick(res, fallback)))
+
+# a number setting: the variable read as a number in a range, or the fallback
+# when it is unset
+def sys.env.num(
+  +name: String,
+  fallback: U32,
+  least: U32,
+  most: U32
+) -> IO(Result<&1, &1, U32 & String, U32>):
+  IO.bind(Result<&1, &1, U32 & String, String>,
+    Result<&1, &1, U32 & String, U32>, IO.get_env(name),
+    res => IO.pure(Result<&1, &1, U32 & String, U32>,
+      Step.env.num(res, name, fallback, least, most)))
 
 # the wall clock's ISO 8601 UTC text
 def sys.now_iso() -> IO(String):

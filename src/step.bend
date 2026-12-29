@@ -2,6 +2,7 @@
 # does no IO; src/sys.bend runs the effects and acts on these answers
 # (trusted in src/sys.bend).
 import Base
+import ./errno.bend as Err
 
 # after one read: read again with the text so far, or stop with an answer
 type Read is Type:
@@ -59,6 +60,73 @@ def env.pick(
       fallback
     case Done{value}:
       value
+
+# the most characters of a bad value a message writes
+def env.num.most() -> Nat:
+  12n
+
+# a bad value as a message has it: quoted when short, else only its length
+def env.num.shown(short: Bool, +value: String) -> String:
+  match short:
+    case True{}:
+      Err.err.repr(value)
+    case False{}:
+      "a text of " ++ Nat.show(String.length(value)) ++ " characters"
+
+# what is wrong with a number setting
+def env.num.why(
+  name: String,
+  +value: String,
+  least: U32,
+  most: U32
+) -> String:
+  name ++ " is "
+    ++ env.num.shown(Nat.is_le(String.length(value), env.num.most()), value)
+    ++ ", not a whole number from " ++ U32.show(least) ++ " to "
+    ++ U32.show(most)
+
+# a number that was read: the answer when it is in the range, else a failure;
+# 22 is `EINVAL` on Linux and macOS
+def env.num.fit(
+  fits: Bool,
+  num: U32,
+  why: Unit -> String
+) -> Result<&1, &1, U32 & String, U32>:
+  match fits:
+    case True{}:
+      Done{num}
+    case False{}:
+      Fail{(22, why(Unit{}))}
+
+# a set variable's value read as a number in the range
+def env.num.read(
+  got: Maybe<&2, U32>,
+  name: String,
+  +value: String,
+  +least: U32,
+  +most: U32
+) -> Result<&1, &1, U32 & String, U32>:
+  match got:
+    case None{}:
+      Fail{(22, env.num.why(name, value, least, most))}
+    case Some{+num}:
+      env.num.fit(Bool.and(U32.is_le(least, num), U32.is_le(num, most)), num,
+        _u => env.num.why(name, value, least, most))
+
+# a number setting: the fallback when the variable is unset, the number when
+# it is one in the range, else a failure that says what is wrong
+def env.num(
+  res: Result<&1, &1, U32 & String, String>,
+  name: String,
+  fallback: U32,
+  +least: U32,
+  +most: U32
+) -> Result<&1, &1, U32 & String, U32>:
+  match res:
+    case Fail{_error}:
+      Done{fallback}
+    case Done{+value}:
+      env.num.read(U32.read(value), name, value, least, most)
 
 # a failed read: no file when nothing is there, any other failure as it is
 def load.fail(

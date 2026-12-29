@@ -11,6 +11,8 @@ import ./proofs/DirListKeepsEveryName.bend as PDirListKeepsEveryName
 import ./proofs/DirListPassesFailure.bend as PDirListPassesFailure
 import ./proofs/DirListSorted.bend as PDirListSorted
 import ./proofs/EnvOrFallsBack.bend as PEnvOrFallsBack
+import ./proofs/EnvU32NamesBadValue.bend as PEnvU32NamesBadValue
+import ./proofs/EnvU32ReadsInRange.bend as PEnvU32ReadsInRange
 import ./proofs/ErrOsWritesPythonText.bend as PErrOsWritesPythonText
 import ./proofs/FillCopiesPlain.bend as PFillCopiesPlain
 import ./proofs/FillKeepsUnclosedMarker.bend as PFillKeepsUnclosedMarker

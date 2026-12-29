@@ -31,6 +31,14 @@ def saved(res: Result<&1, &1, U32 & String, Unit>) -> String:
     case Done{_u}:
       "saved"
 
+# a number setting's answer, or what is wrong with it
+def number(res: Result<&1, &1, U32 & String, U32>) -> String:
+  match res:
+    case Fail{(_code, why)}:
+      why
+    case Done{num}:
+      U32.show(num)
+
 # a directory's names, one line each, or the failure as Python writes it
 def listed(
   +dir: String,
@@ -70,6 +78,10 @@ def main() -> IO(Unit):
     IO.print("week: " ++ weekly(clock))
     unset : String <- Sys.env.or("EZSYS_UNSET_VAR", "fallback")
     IO.print("env: " ++ unset)
+    num : Result<&1, &1, U32 & String, U32> <- Sys.env.u32("EZSYS_UNSET_VAR", 8080, 1, 65535)
+    IO.print("number: " ++ number(num))
+    bad : Result<&1, &1, U32 & String, U32> <- Sys.env.u32("SMOKE_PORT", 8080, 1, 65535)
+    IO.print("number: " ++ number(bad))
     IO.print(Sys.text.fill("Hello {{name}}, it is {{when}} {{unknown}}", [("name", "Ada"), ("when", now)]))
     IO.print(Sys.text.fill_with("<!--", "-->", "<ul>\n  <!--HOSTS-->\n</ul>", [("HOSTS", "<li>alpha</li>")]))
     IO.print("text: " ++ Sys.text.upper(Sys.text.strip("\u{A0} straße \u{3000}"))

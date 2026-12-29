@@ -35,6 +35,8 @@ import ./laws/DirListKeepsEveryName.bend as DirListKeepsEveryName
 import ./laws/DirListPassesFailure.bend as DirListPassesFailure
 import ./laws/DirListSorted.bend as DirListSorted
 import ./laws/EnvOrFallsBack.bend as EnvOrFallsBack
+import ./laws/EnvU32NamesBadValue.bend as EnvU32NamesBadValue
+import ./laws/EnvU32ReadsInRange.bend as EnvU32ReadsInRange
 import ./laws/ErrOsWritesPythonText.bend as ErrOsWritesPythonText
 import ./laws/FillCopiesPlain.bend as FillCopiesPlain
 import ./laws/FillKeepsUnclosedMarker.bend as FillKeepsUnclosedMarker
