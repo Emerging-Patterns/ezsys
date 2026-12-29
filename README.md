@@ -15,13 +15,13 @@ the Bend [flake.nix](flake.nix) pins.
 
 <!-- x-release-please-start-version -->
 ```
-import ezsys@0.5.0.0/main.bend as Sys
+import ezsys@0.6.0.0/main.bend as Sys
 ```
 <!-- x-release-please-end -->
 
 <!-- x-release-please-start-version -->
 To pin it by content instead, import `0x<hash>/main.bend`, with the hash
-<https://hub.bend-lang.com/name/ezsys@0.5.0.0> answers with.
+<https://hub.bend-lang.com/name/ezsys@0.6.0.0> answers with.
 <!-- x-release-please-end -->
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
@@ -109,7 +109,7 @@ does not know.
 <!-- x-release-please-start-version -->
 ```
 import Base
-import ezsys@0.5.0.0/main.bend as Sys
+import ezsys@0.6.0.0/main.bend as Sys
 
 def shown(res: Result<&1, &1, U32 & String, String>) -> String:
   match res:

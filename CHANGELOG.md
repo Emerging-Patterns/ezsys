@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.5.0...v0.6.0) (2026-12-29)
+
+
+### Features
+
+* **args:** end a program that takes no arguments when it is given one ([#38](https://github.com/Emerging-Patterns/ezsys/issues/38)) ([ccbd475](https://github.com/Emerging-Patterns/ezsys/commit/ccbd475df09909a39caf4ab27c2d4ed4133ba0d6))
+
 ## [0.5.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.4.0...v0.5.0) (2026-12-29)
 
 
