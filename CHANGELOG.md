@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.4.0...v0.5.0) (2026-12-29)
+
+
+### Features
+
+* **env:** read a number setting, and say when it is none ([#35](https://github.com/Emerging-Patterns/ezsys/issues/35)) ([28afa24](https://github.com/Emerging-Patterns/ezsys/commit/28afa241bd1cdf1d3fcccbf2993e1d42fe48e3cb))
+
 ## [0.4.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.3.0...v0.4.0) (2026-12-29)
 
 
