@@ -58,6 +58,7 @@ def weekly(now: U32 & U32) -> String:
 # save, read back, read a missing file, load all three, then the clock, env and templates
 def main() -> IO(Unit):
   do IO<Unit>:
+    IO.try(Unit, Sys.args.none("smoke"))
     +dir : String <- Sys.env.or("SMOKE_DIR", "/tmp")
     +path : String = dir ++ "/ezsys-smoke.txt"
     s : Result<&1, &1, U32 & String, Unit> <- Sys.file.save(path, "héllo, ezsys\nline two\n")

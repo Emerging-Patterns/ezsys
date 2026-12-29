@@ -142,7 +142,7 @@ A marker is an open delimiter, a key and a close delimiter. `text.fill(template,
 
 | ID | Requirement | Level | Status | Law |
 | :---- | :---- | :---- | :---- | :---- |
-| SYS-TRUST-4 | `src/sys.bend` acts on `src/step.bend`'s, `src/clock.bend`'s and `src/dir.bend`'s answers in order: `file.read` answers a failed open or size unchanged, reads until the step stops, gives up with `EFBIG` after 65536 reads, and closes every file it opened; `file.write` answers a failed open unchanged, writes, closes, and answers the write's result; `file.save` writes the temporary file with `file.write` and renames only on the step's word; `env.or` picks from `IO.get_env`'s answer; `time.now_iso` formats one reading of `time.now`; `dir.list` answers `src/dir.bend`'s step of one `ezsys.list` answer; `main.bend`'s names call these and nothing else. | Trusted | | |
+| SYS-TRUST-4 | `src/sys.bend` acts on `src/step.bend`'s, `src/clock.bend`'s and `src/dir.bend`'s answers in order: `file.read` answers a failed open or size unchanged, reads until the step stops, gives up with `EFBIG` after 65536 reads, and closes every file it opened; `file.write` answers a failed open unchanged, writes, closes, and answers the write's result; `file.save` writes the temporary file with `file.write` and renames only on the step's word; `env.or` picks from `IO.get_env`'s answer; `args.none` answers the step of `IO.args`'s; `time.now_iso` formats one reading of `time.now`; `dir.list` answers `src/dir.bend`'s step of one `ezsys.list` answer; `main.bend`'s names call these and nothing else. | Trusted | | |
 
 ## Trust boundary
 

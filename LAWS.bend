@@ -26,6 +26,7 @@
 # docs/SPEC.md is the requirement table these files replaced, kept as a
 # record; it names the guarantees by requirement IDs.
 import Base
+import ./laws/ArgsNoneRefusesAny.bend as ArgsNoneRefusesAny
 import ./laws/CaseFollowsTables.bend as CaseFollowsTables
 import ./laws/CaseMapsEachChar.bend as CaseMapsEachChar
 import ./laws/CaseTableLookup.bend as CaseTableLookup

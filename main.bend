@@ -1,8 +1,8 @@
 # ezsys: system helpers for Bend 2: whole-file reads and atomic saves,
-# environment variables with a default, the wall clock as ISO 8601 UTC, text
-# templates, Python's str helpers (strip, replace, split, find, case,
-# width, digit order), a directory's names, and a failure written as
-# Python does.
+# environment variables with a default, a check that a program was given no
+# arguments, the wall clock as ISO 8601 UTC, text templates, Python's str
+# helpers (strip, replace, split, find, case, width, digit order), a
+# directory's names, and a failure written as Python does.
 # This file is the whole public interface; everything under src/ is
 # internal.
 import Base
@@ -55,6 +55,12 @@ def env.u32(
   most: U32
 ) -> IO(Result<&1, &1, U32 & String, U32>):
   Sys.sys.env.num(name, fallback, least, most)
+
+# for a program that takes no arguments, such as a server or a job: a Fail that
+# names the first one when it was given any, with status 2. IO.try ends the
+# program with it, so that `--help` does not start it
+def args.none(name: String) -> IO(Result<&1, &1, U32 & String, Unit>):
+  Sys.sys.args.none(name)
 
 # the wall clock: whole seconds since 1970-01-01T00:00:00Z, and the
 # milliseconds past them
