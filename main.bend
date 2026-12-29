@@ -1,8 +1,9 @@
 # ezsys: system helpers for Bend 2: whole-file reads and atomic saves,
 # environment variables with a default, a check that a program was given no
 # arguments, the wall clock as ISO 8601 UTC, text templates, Python's str
-# helpers (strip, replace, split, find, case, width, digit order), a
-# directory's names, and a failure written as Python does.
+# helpers (strip, replace, split, find, case, width, digit order), lists by
+# a rule that goes by a value, a directory's names, and a failure written as
+# Python does.
 # This file is the whole public interface; everything under src/ is
 # internal.
 import Base
@@ -11,6 +12,7 @@ import ./src/clock.bend as Clock
 import ./src/text.bend as Text
 import ./src/errno.bend as Err
 import ./src/str.bend as Str
+import ./src/list.bend as Lists
 
 # a whole file's text; a failure to open or read it is a Fail, never an exit
 def file.read(path: String) -> IO(Result<&1, &1, U32 & String, String>):
@@ -151,6 +153,71 @@ def text.truncate(txt: String, width: Nat) -> String:
 # two strings of ASCII digits in numeric order, any length
 def digits.cmp(lhs: String, rhs: String) -> Cmp:
   Str.text.digits.cmp(lhs, rhs)
+
+# every element as `rule` makes it. Base's List.map takes a rule that names no
+# variable; this one is handed `ctx` with each element, and so are the rules of
+# the functions below
+def list.map(
+  ~C: Data,
+  ~A: Data,
+  ~B: Data,
+  ~rule: C -> A -> B,
+  +ctx: C,
+  xs: List<&2, A>
+) -> List<&2, B>:
+  Lists.list.map(~C, ~A, ~B, ~rule, ctx, xs)
+
+# what `rule` makes of every element, one after the other
+def list.gather(
+  ~C: Data,
+  ~A: Data,
+  ~B: Data,
+  ~rule: C -> A -> List<&2, B>,
+  +ctx: C,
+  xs: List<&2, A>
+) -> List<&2, B>:
+  Lists.list.gather(~C, ~A, ~B, ~rule, ctx, xs)
+
+# the elements `rule` holds for, in order
+def list.keep(
+  ~C: Data,
+  ~A: Data,
+  ~rule: C -> A -> Bool,
+  +ctx: C,
+  xs: List<&2, A>
+) -> List<&2, A>:
+  Lists.list.keep(~C, ~A, ~rule, ctx, xs)
+
+# the elements `rule` does not hold for, in order
+def list.drop(
+  ~C: Data,
+  ~A: Data,
+  ~rule: C -> A -> Bool,
+  +ctx: C,
+  xs: List<&2, A>
+) -> List<&2, A>:
+  Lists.list.drop(~C, ~A, ~rule, ctx, xs)
+
+# the first element `rule` holds for
+def list.find(
+  ~C: Data,
+  ~A: Data,
+  ~rule: C -> A -> Bool,
+  +ctx: C,
+  xs: List<&2, A>
+) -> Maybe<&2, A>:
+  Lists.list.find(~C, ~A, ~rule, ctx, xs)
+
+# the list with `edit` done to the first element `rule` holds for
+def list.change(
+  ~C: Data,
+  ~A: Data,
+  ~rule: C -> A -> Bool,
+  +ctx: C,
+  xs: List<&2, A>,
+  edit: A -> A
+) -> List<&2, A>:
+  Lists.list.change(~C, ~A, ~rule, ctx, xs, edit)
 
 # a directory's names, sorted by code point, with no "." or ".."; a failure
 # to read it is a Fail, never an exit

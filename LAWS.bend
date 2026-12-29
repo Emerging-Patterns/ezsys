@@ -8,7 +8,7 @@
 #
 # Every guarantee is about the public interface in main.bend. Its pure
 # functions are thin names for the functions in src/text.bend, src/str.bend,
-# src/clock.bend and src/errno.bend, which the laws are stated for (a name in
+# src/list.bend, src/clock.bend and src/errno.bend, which the laws are stated for (a name in
 # main.bend is that function and no more, so it carries no law of its own; it
 # is dotted, which bolt's `coverage` rule reads as a helper), and every
 # decision its IO functions make is a function in src/step.bend or
@@ -55,6 +55,9 @@ import ./laws/IsoWeekYearBoundaries.bend as IsoWeekYearBoundaries
 import ./laws/IsoWeekYearLengths.bend as IsoWeekYearLengths
 import ./laws/IsoWritesDayAndClock.bend as IsoWritesDayAndClock
 import ./laws/LeapAndCenturyRulesHold.bend as LeapAndCenturyRulesHold
+import ./laws/ListChangeEditsFirst.bend as ListChangeEditsFirst
+import ./laws/ListKeepAgreesWithFilter.bend as ListKeepAgreesWithFilter
+import ./laws/ListMapAppliesRule.bend as ListMapAppliesRule
 import ./laws/LoadTellsMissingFromFailed.bend as LoadTellsMissingFromFailed
 import ./laws/LstripDropsLeadingSpace.bend as LstripDropsLeadingSpace
 import ./laws/PadRightFillsSpaces.bend as PadRightFillsSpaces

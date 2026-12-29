@@ -2,8 +2,9 @@
 
 System helpers for [Bend 2](https://github.com/bendlang/bend): whole-file
 reads and atomic saves, environment variables with a default, the wall
-clock as ISO 8601 UTC, text templates, a directory's names, and a failed
-file operation written as Python writes an `OSError`.
+clock as ISO 8601 UTC, text templates, lists by a rule that goes by a value,
+a directory's names, and a failed file operation written as Python writes an
+`OSError`.
 
 ## Install
 
@@ -58,6 +59,11 @@ ez add Emerging-Patterns/ezsys
 | `text.pad_right(txt, width)` | `String` | `str.ljust(width)` |
 | `text.truncate(txt, width)` | `String` | `txt[:width]` |
 | `digits.cmp(lhs, rhs)` | `Cmp` | two strings of digits in numeric order, any length |
+| `list.map(~C, ~A, ~B, ~rule, ctx, xs)` | `List<&2, B>` | `rule(ctx, x)` for every `x` |
+| `list.gather(~C, ~A, ~B, ~rule, ctx, xs)` | `List<&2, B>` | the lists `rule(ctx, x)`, one after the other |
+| `list.keep(~C, ~A, ~rule, ctx, xs)`, `list.drop(...)` | `List<&2, A>` | the elements `rule(ctx, x)` holds for, and the others |
+| `list.find(~C, ~A, ~rule, ctx, xs)` | `Maybe<&2, A>` | the first element the rule holds for |
+| `list.change(~C, ~A, ~rule, ctx, xs, edit)` | `List<&2, A>` | the list with `edit` done to the first element the rule holds for |
 | `dir.list(path)` | `IO(Result<&1, &1, U32 & String, List<&2, String>>)` | the directory's names, sorted, without `.` and `..` |
 | `err.os(code, why, path)` | `String` | `[Errno 2] No such file or directory: '/tmp/x'` |
 
@@ -136,6 +142,23 @@ again. A key no pair has, and a marker with no close, are left as written.
 `text.fill_with("<!--", "-->", shell, pairs)` fills the `<!--NAME-->`
 markers of an HTML shell, which keeps the shell valid HTML before it is
 filled.
+
+The `list` functions are Base's `List.map`, `List.filter` and `List.find` for a
+rule that goes by a value. A `~` argument is a template, so it cannot name a
+variable: `List.find(~Job, ~(job => String.eq(job.id(job), id)), jobs)` is
+refused. Here the rule is handed the value with each element:
+
+```
+def job.is(id: String, job: Job) -> Bool:
+  String.eq(job.id(job), id)
+
+def rename(jobs: List<&2, Job>, +id: String, name: String) -> List<&2, Job>:
+  Sys.list.change(~String, ~Job, ~job.is, id, jobs, job => job.named(job, name))
+```
+
+The value and the elements are data (`is Data`); a rule that goes by more than
+one thing takes a type of your own, as a plain pair `A & B` is not data. `edit`
+is an ordinary function, used at most once, so it can name variables.
 
 `file.read` reads text: Bend's `File.read` decodes UTF-8 and writes U+FFFD
 for an invalid byte. It asks for the file's size and reads it in one chunk
