@@ -245,6 +245,14 @@ def sys.env.num(
     res => IO.pure(Result<&1, &1, U32 & String, U32>,
       Step.env.num(res, name, fallback, least, most)))
 
+# whether the program was started without arguments
+def sys.args.none(
+  name: String
+) -> IO(Result<&1, &1, U32 & String, Unit>):
+  IO.bind(List<String>, Result<&1, &1, U32 & String, Unit>, IO.args(),
+    args => IO.pure(Result<&1, &1, U32 & String, Unit>,
+      Step.args.none(name, args)))
+
 # the wall clock's ISO 8601 UTC text
 def sys.now_iso() -> IO(String):
   IO.bind(U32 & U32, String, ezsys.clock(),

@@ -2,6 +2,7 @@
 # `bend PROOF.bend` prints exactly `ALL PROOFS CHECK` as its first line.
 import Base
 import ./LAWS.bend as Laws
+import ./proofs/ArgsNoneRefusesAny.bend as PArgsNoneRefusesAny
 import ./proofs/CaseFollowsTables.bend as PCaseFollowsTables
 import ./proofs/CaseMapsEachChar.bend as PCaseMapsEachChar
 import ./proofs/CaseTableLookup.bend as PCaseTableLookup

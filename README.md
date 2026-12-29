@@ -41,6 +41,7 @@ ez add Emerging-Patterns/ezsys
 | `file.save(path, text)` | `IO(Result<&1, &1, U32 & String, Unit>)` | writes `path.tmp`, flushes it, renames it over `path` |
 | `env.or(name, fallback)` | `IO(String)` | the variable's value, or `fallback` when it is unset |
 | `env.u32(name, fallback, least, most)` | `IO(Result<&1, &1, U32 & String, U32>)` | the variable read as a whole number from `least` to `most`, or `fallback` when it is unset |
+| `args.none(name)` | `IO(Result<&1, &1, U32 & String, Unit>)` | `Done` when the program was given no arguments, else a `Fail` that names the first |
 | `time.now()` | `IO(U32 & U32)` | the wall clock: seconds since 1970-01-01T00:00:00Z and milliseconds |
 | `time.iso(secs, ms)` | `String` | `YYYY-MM-DDTHH:MM:SS.mmmZ` |
 | `time.now_iso()` | `IO(String)` | `time.iso` of `time.now()` |
@@ -87,6 +88,23 @@ PORT is '80a', not a whole number from 1 to 65535
 The message shows a value of at most 12 characters, and only the length of a
 longer one, so that a token set in the wrong variable does not end up in a
 log. Do not read a secret with it: `env.or` has no message at all.
+
+`args.none` is for a program that takes no arguments: a server, or a job a
+timer starts. One that never looks at its command line does its work for
+whoever asks it `--help`. As the first line of `main`, this ends it instead,
+with status 2:
+
+```
+    IO.try(Unit, Sys.args.none("cleanup"))
+```
+
+```
+cleanup takes no arguments, and got '--help'
+```
+
+A program that does take some is better served by an argument parser such as
+[shake](https://github.com/Emerging-Patterns/shake), which refuses the ones it
+does not know.
 
 <!-- x-release-please-start-version -->
 ```
@@ -160,9 +178,9 @@ What is proved: the shape of every `time.iso` (24 characters, digits where
 digits belong) and how it splits into the day's date and the time of day;
 the leap and century rules at 2000, 2023, 2024 and 2100 and the boundaries
 at 1970, 2000 and 2106; how a template's markers are replaced, kept or left
-alone; every decision `file.read`, `file.load`, `file.save`, `env.or`, `env.u32` and
-`dir.list` make (which names `dir.list` answers, how many times, and in what order);
-and how `err.os` writes a code and a path. What is trusted: the three
+alone; every decision `file.read`, `file.load`, `file.save`, `env.or`, `env.u32`,
+`args.none` and `dir.list` make (which names `dir.list` answers, how many
+times, and in what order); and how `err.os` writes a code and a path. What is trusted: the three
 effects ezsys adds (a flush-and-rename, the wall clock and a directory's
 names, each a C file with a JS twin), Base's file and environment effects,
 and the IO that runs them in order. The calendar for every other day is

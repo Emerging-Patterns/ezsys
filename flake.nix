@@ -90,6 +90,12 @@
               bend main.bend -o smoke
               mkdir -p $TMPDIR/smoke
               touch "$TMPDIR/smoke/b b" "$TMPDIR/smoke/.hidden" "$TMPDIR/smoke/héllo"
+              # an argument ends it before it writes anything
+              status=0
+              SMOKE_DIR=$TMPDIR/smoke ./smoke --help now 2> refused || status=$?
+              [ $status = 2 ] || exit 1
+              has -xF "smoke takes no arguments, and got '--help'" < refused || exit 1
+              [ ! -e $TMPDIR/smoke/ezsys-smoke.txt ] || exit 1
               before=$(date -u +%s)
               got=$(SMOKE_DIR=$TMPDIR/smoke SMOKE_PORT=80a ./smoke)
               after=$(date -u +%s)

@@ -128,6 +128,19 @@ def env.num(
     case Done{+value}:
       env.num.read(U32.read(value), name, value, least, most)
 
+# the command line of a program without arguments: the program itself, and an
+# argument after it is a failure that names it; 2 is the status with which
+# shells and getopt programs refuse a command line
+def args.none(
+  name: String,
+  args: List<String>
+) -> Result<&1, &1, U32 & String, Unit>:
+  match args:
+    case _prog <> arg <> _rest:
+      Fail{(2, name ++ " takes no arguments, and got " ++ Err.err.repr(arg))}
+    case _:
+      Done{Unit{}}
+
 # a failed read: no file when nothing is there, any other failure as it is
 def load.fail(
   absent: Bool,
