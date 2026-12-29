@@ -31,6 +31,9 @@ import ./proofs/IsoWeekYearBoundaries.bend as PIsoWeekYearBoundaries
 import ./proofs/IsoWeekYearLengths.bend as PIsoWeekYearLengths
 import ./proofs/IsoWritesDayAndClock.bend as PIsoWritesDayAndClock
 import ./proofs/LeapAndCenturyRulesHold.bend as PLeapAndCenturyRulesHold
+import ./proofs/ListChangeEditsFirst.bend as PListChangeEditsFirst
+import ./proofs/ListKeepAgreesWithFilter.bend as PListKeepAgreesWithFilter
+import ./proofs/ListMapAppliesRule.bend as PListMapAppliesRule
 import ./proofs/LoadTellsMissingFromFailed.bend as PLoadTellsMissingFromFailed
 import ./proofs/LstripDropsLeadingSpace.bend as PLstripDropsLeadingSpace
 import ./proofs/PadRightFillsSpaces.bend as PPadRightFillsSpaces
