@@ -43,6 +43,19 @@ def file.save(
 def env.or(name: String, fallback: String) -> IO(String):
   Sys.sys.env(name, fallback)
 
+# an environment variable that holds a whole number from `least` to `most`, or
+# fallback when it is unset. A value that is set and is not one is a Fail that
+# names the variable and says what it holds, never the fallback; IO.try ends
+# the program with it. Of a value longer than 12 characters it says only the
+# length
+def env.u32(
+  name: String,
+  fallback: U32,
+  least: U32,
+  most: U32
+) -> IO(Result<&1, &1, U32 & String, U32>):
+  Sys.sys.env.num(name, fallback, least, most)
+
 # the wall clock: whole seconds since 1970-01-01T00:00:00Z, and the
 # milliseconds past them
 def time.now() -> IO(U32 & U32):

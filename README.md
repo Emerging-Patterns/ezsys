@@ -40,6 +40,7 @@ ez add Emerging-Patterns/ezsys
 | `file.write(path, text)` | `IO(Result<&1, &1, U32 & String, Unit>)` | replaces the file's text, creating it when missing |
 | `file.save(path, text)` | `IO(Result<&1, &1, U32 & String, Unit>)` | writes `path.tmp`, flushes it, renames it over `path` |
 | `env.or(name, fallback)` | `IO(String)` | the variable's value, or `fallback` when it is unset |
+| `env.u32(name, fallback, least, most)` | `IO(Result<&1, &1, U32 & String, U32>)` | the variable read as a whole number from `least` to `most`, or `fallback` when it is unset |
 | `time.now()` | `IO(U32 & U32)` | the wall clock: seconds since 1970-01-01T00:00:00Z and milliseconds |
 | `time.iso(secs, ms)` | `String` | `YYYY-MM-DDTHH:MM:SS.mmmZ` |
 | `time.now_iso()` | `IO(String)` | `time.iso` of `time.now()` |
@@ -67,6 +68,25 @@ filesystem. `file.load` is the one to read it back with: a program that
 starts from defaults when there is no file yet must not do so when the file
 is there and could not be read, or its next save writes the defaults over
 it. `time.now()` holds every second up to 2106-02-07T06:28:15Z.
+
+`env.u32` is for a port, a count or a number of seconds. Reading one with
+`env.or` and falling back when the text is no number hides a typo: the
+program runs on a port nobody asked for. `env.u32` answers the fallback only
+when the variable is unset, and a `Fail` for any other value that is not a
+number in the range, the empty one included. `IO.try` ends the program with
+its message:
+
+```
+    port : U32 <- IO.try(U32, Sys.env.u32("PORT", 8080, 1, 65535))
+```
+
+```
+PORT is '80a', not a whole number from 1 to 65535
+```
+
+The message shows a value of at most 12 characters, and only the length of a
+longer one, so that a token set in the wrong variable does not end up in a
+log. Do not read a secret with it: `env.or` has no message at all.
 
 <!-- x-release-please-start-version -->
 ```
@@ -140,8 +160,8 @@ What is proved: the shape of every `time.iso` (24 characters, digits where
 digits belong) and how it splits into the day's date and the time of day;
 the leap and century rules at 2000, 2023, 2024 and 2100 and the boundaries
 at 1970, 2000 and 2106; how a template's markers are replaced, kept or left
-alone; every decision `file.read`, `file.load`, `file.save`, `env.or` and `dir.list`
-make (which names `dir.list` answers, how many times, and in what order);
+alone; every decision `file.read`, `file.load`, `file.save`, `env.or`, `env.u32` and
+`dir.list` make (which names `dir.list` answers, how many times, and in what order);
 and how `err.os` writes a code and a path. What is trusted: the three
 effects ezsys adds (a flush-and-rename, the wall clock and a directory's
 names, each a C file with a JS twin), Base's file and environment effects,

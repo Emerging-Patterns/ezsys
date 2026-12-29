@@ -83,7 +83,7 @@
               mkdir -p $TMPDIR/smoke
               touch "$TMPDIR/smoke/b b" "$TMPDIR/smoke/.hidden" "$TMPDIR/smoke/héllo"
               before=$(date -u +%s)
-              got=$(SMOKE_DIR=$TMPDIR/smoke ./smoke)
+              got=$(SMOKE_DIR=$TMPDIR/smoke SMOKE_PORT=80a ./smoke)
               after=$(date -u +%s)
               echo "$got"
               echo "$got" | grep -qx 'saved' || exit 1
@@ -96,6 +96,8 @@
               echo "$got" | grep -qx 'load FAIL 21' || exit 1
               [ ! -e $TMPDIR/smoke/ezsys-smoke.txt.tmp ] || exit 1
               echo "$got" | grep -qx 'env: fallback' || exit 1
+              echo "$got" | grep -qx 'number: 8080' || exit 1
+              echo "$got" | grep -qxF "number: SMOKE_PORT is '80a', not a whole number from 1 to 65535" || exit 1
               now=$(echo "$got" | sed -n 's/^now: //p')
               echo "$now" | grep -Eqx '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z' || exit 1
               at=$(date -u -d "$(echo "$now" | sed 's/T/ /; s/Z$//')" +%s)
