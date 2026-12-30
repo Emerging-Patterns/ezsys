@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.7.0...v0.8.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* **list:** a rule of map and gather may use its element more than once ([#44](https://github.com/Emerging-Patterns/ezsys/issues/44)) ([21b1ef3](https://github.com/Emerging-Patterns/ezsys/commit/21b1ef3d42fc891d1a0148fd7d2cf224a395ff96))
+
 ## [0.7.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.6.0...v0.7.0) (2026-12-30)
 
 
