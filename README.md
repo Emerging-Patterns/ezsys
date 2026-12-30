@@ -1,3 +1,5 @@
+![ezsys](https://raw.githubusercontent.com/Emerging-Patterns/.github/main/assets/banners/ezsys.png)
+
 # ezsys
 
 System helpers for [Bend 2](https://github.com/bendlang/bend): files, environment variables, wall clock, text templates, and directories.
