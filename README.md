@@ -12,12 +12,12 @@ Import directly from the Bend hub (`bend` fetches it on first run):
 
 <!-- x-release-please-start-version -->
 ```bend
-import ezsys@0.6.0.0/main.bend as Sys
+import ezsys@0.7.0.0/main.bend as Sys
 ```
 <!-- x-release-please-end -->
 
 <!-- x-release-please-start-version -->
-Or pin by content hash using <https://hub.bend-lang.com/name/ezsys@0.6.0.0>.
+Or pin by content hash using <https://hub.bend-lang.com/name/ezsys@0.7.0.0>.
 <!-- x-release-please-end -->
 
 ### With ez
@@ -33,7 +33,7 @@ ez add Emerging-Patterns/ezsys
 <!-- x-release-please-start-version -->
 ```bend
 import Base
-import ezsys@0.6.0.0/main.bend as Sys
+import ezsys@0.7.0.0/main.bend as Sys
 
 def shown(res: Result<&1, &1, U32 & String, String>) -> String:
   match res:
