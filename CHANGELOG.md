@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.6.0...v0.7.0) (2026-12-30)
+
+
+### Features
+
+* **list:** map, gather, keep, drop, find and change by a rule that goes by a value ([#41](https://github.com/Emerging-Patterns/ezsys/issues/41)) ([9aa19f7](https://github.com/Emerging-Patterns/ezsys/commit/9aa19f7d91639ebfbeeb5228f63efe1fc6fc7ee4))
+
 ## [0.6.0](https://github.com/Emerging-Patterns/ezsys/compare/v0.5.0...v0.6.0) (2026-12-29)
 
 
