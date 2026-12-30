@@ -28,3 +28,7 @@ def Laws.gather_concat(C, A, B, rule, ctx, xs):
         List.concat(&2, B,
           Lists.list.map(~C, ~A, ~List<&2, B>, ~rule, ctx, tl)),
         Laws.gather_concat(~C, ~A, ~B, ~rule, ctx, tl))
+
+def Laws.element_twice(xs):
+  Laws.gather_concat(~Unit, ~String, ~String, ~(_u => +x => [x, x]), Unit{},
+    xs)

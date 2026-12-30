@@ -16,7 +16,7 @@ def list.map(
   match xs:
     case Nil{}:
       []
-    case hd <> tl:
+    case +hd <> tl:
       rule(ctx)(hd) <> list.map(~C, ~A, ~B, ~rule, ctx, tl)
 
 # what `rule` makes of every element, one after the other
@@ -31,7 +31,7 @@ def list.gather(
   match xs:
     case Nil{}:
       []
-    case hd <> tl:
+    case +hd <> tl:
       List.append(&2, B, rule(ctx)(hd),
         list.gather(~C, ~A, ~B, ~rule, ctx, tl))
 
